@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f1e8">
+  <!-- Seguridad: solo se puede ejecutar código que venga de esta misma app.
+       Si alguien lograra meter un script raro (por ejemplo en una nota), el navegador lo bloquea. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Momo Finance</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+
+  <!-- Pantalla de bloqueo con PIN -->
+  <section id="bloqueo" class="bloqueo" hidden>
+    <div id="bloqueo-momo"></div>
+    <h1>Momo Finance</h1>
+    <form id="form-pin" class="form-pin" novalidate>
+      <label id="bloqueo-titulo" for="pin">Ingresá tu PIN</label>
+      <input id="pin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*"
+             maxlength="6" autocomplete="off">
+      <p id="bloqueo-error" class="error" role="alert"></p>
+      <button type="submit" class="boton">Entrar</button>
+    </form>
+  </section>
+
+  <main id="app" class="app" hidden>
+
+    <!-- Momo y su frase del día -->
+    <header class="momo-header">
+      <div id="momo" class="momo-sprite"></div>
+      <p id="momo-frase" class="burbuja">¡Hola!</p>
+      <button type="button" id="bloquear" class="icono bloquear" aria-label="Bloquear la app">🔒</button>
+    </header>
+
+    <!-- Ingreso mensual y cuánto queda -->
+    <section class="ingreso" aria-label="Ingreso mensual">
+      <div class="ingreso-cabecera">
+        <span id="ingreso-titulo" class="etiqueta">Ingreso mensual</span>
+        <span>
+          <button type="button" id="ver-ingreso" class="icono" aria-label="Mostrar ingreso" aria-pressed="false">👁️</button>
+          <button type="button" id="editar-ingreso" class="icono" aria-label="Editar ingreso">✏️</button>
+        </span>
+      </div>
+      <div id="ingreso-info"></div>
+      <form id="form-ingreso" class="form-ingreso" hidden novalidate>
+        <label for="ingreso-input" class="sr-only">Ingreso mensual</label>
+        <input id="ingreso-input" class="input" inputmode="decimal" placeholder="Ej: 1.000.000" autocomplete="off">
+        <button type="submit" class="boton chico">Guardar</button>
+      </form>
+      <p id="ingreso-error" class="error" role="alert"></p>
+    </section>
+
+    <!-- Totales -->
+    <section class="resumen" aria-label="Resumen">
+      <div class="tarjeta">
+        <span class="etiqueta">Hoy</span>
+        <strong id="total-hoy">$ 0</strong>
+      </div>
+      <div class="tarjeta">
+        <span class="etiqueta">Este mes</span>
+        <strong id="total-mes">$ 0</strong>
+      </div>
+    </section>
+    <div id="por-tipo" class="por-tipo"></div>
+
+    <!-- Formulario para anotar un gasto -->
+    <form id="form-gasto" class="form-gasto" novalidate>
+      <h2 id="form-titulo">Nuevo gasto</h2>
+
+      <label for="monto" class="sr-only">Monto</label>
+      <div class="campo-monto">
+        <span aria-hidden="true">$</span>
+        <input id="monto" inputmode="decimal" autocomplete="off" placeholder="0">
+      </div>
+
+      <div id="categorias" class="categorias" role="group" aria-label="Categoría"></div>
+
+      <div class="fila-extra">
+        <label for="nota" class="sr-only">Nota</label>
+        <input id="nota" class="input" placeholder="Nota (opcional)" maxlength="60" autocomplete="off">
+        <label for="fecha" class="sr-only">Fecha</label>
+        <input id="fecha" class="input input-fecha" type="date">
+      </div>
+
+      <p id="error" class="error" role="alert"></p>
+
+      <div class="acciones">
+        <button type="button" id="cancelar" class="boton secundario" hidden>Cancelar</button>
+        <button type="submit" id="guardar" class="boton">Anotar</button>
+      </div>
+    </form>
+
+    <!-- Lista de gastos del mes -->
+    <section class="lista-seccion" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Gastos del mes</h2>
+      <div id="lista"></div>
+    </section>
+
+    <!-- Backup -->
+    <section class="datos" aria-labelledby="titulo-datos">
+      <h2 id="titulo-datos">Tus datos</h2>
+      <p id="estado-backup" class="etiqueta"></p>
+      <div class="acciones">
+        <button type="button" id="descargar-backup" class="boton secundario">⬇️ Descargar backup</button>
+        <button type="button" id="restaurar-backup" class="boton secundario">⬆️ Restaurar</button>
+      </div>
+      <input id="archivo-backup" type="file" accept=".json,application/json" hidden>
+      <p id="error-backup" class="error" role="alert"></p>
+    </section>
+
+  </main>
+</body>
+</html>
