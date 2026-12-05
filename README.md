@@ -29,10 +29,14 @@ Mi app personal para controlar gastos, con Momo como asistente.
 En el navegador: F12 → Application → Local Storage → borrar la clave `momo-finance:pin`.
 Al recargar, la app pide crear un PIN nuevo y los gastos siguen ahí.
 
+## Instalar en el iPhone
+
+Abrir el link en Safari → Compartir → "Agregar a pantalla de inicio".
+
 ## Etapas
 
 - [x] 1. Cargar gastos y ver la lista
 - [ ] 2. Resúmenes y gráficos semanales y mensuales
 - [ ] 3. Gastos fijos recurrentes y presupuesto
 - [ ] 4. Momo con más reacciones y recordatorios
-- [ ] 5. Instalarla en el iPhone y exportar backup
+- [x] 5. Instalarla en el iPhone y exportar backup

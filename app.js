@@ -14,7 +14,7 @@ import {
 // Cuando algo cambia, actualizamos el estado y volvemos a dibujar (render).
 const estado = {
   gastos: leerGastos(),
-  ingresos: leerIngresos(), // ingreso por mes: { "2026-12": 2400000 }
+  ingresos: leerIngresos(), // ingreso por mes: { "2026-12": 1000000 }
   categoriaElegida: null,
   editandoId: null,
   mostrarIngreso: false, // el ingreso arranca oculto con "••••"

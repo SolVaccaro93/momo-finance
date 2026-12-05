@@ -3,7 +3,7 @@
 // localStorage solo guarda texto, por eso convertimos a JSON al guardar y al leer.
 
 const CLAVE_GASTOS = 'momo-finance:gastos';
-const CLAVE_INGRESOS = 'momo-finance:ingresos'; // { "2026-12": 2400000, ... }
+const CLAVE_INGRESOS = 'momo-finance:ingresos'; // { "2026-12": 1000000, ... }
 
 function leer(clave, porDefecto) {
   try {
